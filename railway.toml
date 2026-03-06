@@ -1,0 +1,30 @@
+# Railway Configuration for CemalCemil
+
+[build]
+builder = "nixpacks"
+
+# Build configuration
+[build.env]
+NPM_FLAGS = "--production=false"
+
+# Start command
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 300
+restartPolicyType = "on-failure"
+restartPolicyMaxRetries = 10
+
+# Service configuration
+[service]
+# Port untuk Next.js
+port = 3000
+
+# Environment variables akan di-set di Railway dashboard
+# DATABASE_URL, JWT_SECRET, ADMIN_USERNAME, ADMIN_PASSWORD
+
+# Health check
+[deploy.healthcheck]
+path = "/api/health"
+timeout = 300
+interval = 60
